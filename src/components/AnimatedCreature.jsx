@@ -3,9 +3,10 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import './AnimatedCreature.css'
 
-function AnimatedCreature({ 
+function AnimatedCreature({
   type = 'sea', // 'sea' or 'space'
-  creature = '🐠', // emoji or character
+  creature = '🐠', // emoji, character, or React component
+  creatureComponent = null, // SVG component for 8-bit creatures
   position = { x: 50, y: 50 }, // position as percentage
   delay = 0,
   onClick = null,
@@ -71,7 +72,13 @@ function AnimatedCreature({
       whileHover={{ scale: 1.2 }}
       whileTap={{ scale: 0.9 }}
     >
-      <span className="creature-emoji">{creature}</span>
+      {creatureComponent ? (
+        <div className="creature-svg">
+          {creatureComponent}
+        </div>
+      ) : (
+        <span className="creature-emoji">{creature}</span>
+      )}
       {isClicked && (
         <motion.div 
           className="click-effect"
@@ -87,6 +94,7 @@ function AnimatedCreature({
 AnimatedCreature.propTypes = {
   type: PropTypes.oneOf(['sea', 'space']),
   creature: PropTypes.string,
+  creatureComponent: PropTypes.element,
   position: PropTypes.shape({
     x: PropTypes.number,
     y: PropTypes.number

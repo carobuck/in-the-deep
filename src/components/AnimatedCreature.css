@@ -14,15 +14,28 @@
   text-shadow: 1px 1px 0px var(--void-black);
 }
 
+.creature-svg {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  width: 64px;
+  height: 64px;
+}
+
 .sea-creature {
   filter: drop-shadow(0 0 8px var(--bubble-cyan));
 }
 
 .sea-creature .creature-emoji {
   color: var(--sea-teal);
-  text-shadow: 
+  text-shadow:
     1px 1px 0px var(--deep-blue),
     0 0 10px var(--bubble-cyan);
+}
+
+.sea-creature .creature-svg {
+  filter: drop-shadow(0 0 8px var(--bubble-cyan));
 }
 
 .space-creature {
@@ -31,9 +44,13 @@
 
 .space-creature .creature-emoji {
   color: var(--alien-green);
-  text-shadow: 
+  text-shadow:
     1px 1px 0px var(--void-black),
     0 0 15px var(--star-yellow);
+}
+
+.space-creature .creature-svg {
+  filter: drop-shadow(0 0 12px var(--alien-green));
 }
 
 .click-effect {
@@ -63,10 +80,20 @@
   .creature-emoji {
     font-size: 1.5rem;
   }
+
+  .creature-svg {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 @media (max-width: 480px) {
   .creature-emoji {
     font-size: 1.2rem;
+  }
+
+  .creature-svg {
+    width: 32px;
+    height: 32px;
   }
 }
