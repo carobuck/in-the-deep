@@ -1,0 +1,72 @@
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 8-bit Color Palette - "In the Deep" Theme */
+:root {
+  /* Deep Sea Colors */
+  --deep-blue: #0a0e27;
+  --ocean-blue: #1a2f5a;
+  --sea-teal: #2d8a8a;
+  --coral-pink: #ff6b9d;
+  --coral-orange: #ff8c42;
+  
+  /* Space Colors */
+  --void-black: #000000;
+  --nebula-purple: #4a148c;
+  --star-yellow: #ffd600;
+  --alien-green: #76ff03;
+  
+  /* Accent Colors */
+  --pixel-white: #ffffff;
+  --pixel-gray: #424242;
+  --bubble-cyan: #00e5ff;
+  
+  /* Fonts */
+  --font-family: 'Courier New', monospace;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  background: linear-gradient(180deg, var(--void-black) 0%, var(--deep-blue) 50%, var(--ocean-blue) 100%);
+  color: var(--pixel-white);
+  min-height: 100vh;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Pixel Art Styling */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Basic Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family);
+  font-weight: bold;
+  text-shadow: 2px 2px 0px var(--deep-blue);
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+/* Remove default button styles for 8-bit styling */
+button {
+  font-family: var(--font-family);
+  border: none;
+  cursor: pointer;
+}

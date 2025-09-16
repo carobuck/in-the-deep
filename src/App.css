@@ -1,0 +1,209 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  margin-top: 80px; /* Account for fixed navigation */
+}
+
+.page {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Page Layout Styles */
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  color: var(--star-yellow);
+  text-shadow: 3px 3px 0px var(--deep-blue);
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: var(--bubble-cyan);
+  margin-bottom: 0;
+}
+
+.page-content {
+  margin-bottom: 3rem;
+}
+
+.page-footer {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 2px solid var(--sea-teal);
+  color: var(--pixel-gray);
+  font-style: italic;
+}
+
+/* Home Page Specific */
+.welcome-message {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.scroll-hint {
+  text-align: center;
+  padding: 2rem;
+  background: var(--ocean-blue);
+  border: 2px solid var(--sea-teal);
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.creature-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating animation for creatures */
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  25% { 
+    transform: translateY(-10px) rotate(2deg); 
+  }
+  50% { 
+    transform: translateY(-5px) rotate(-1deg); 
+  }
+  75% { 
+    transform: translateY(-15px) rotate(1deg); 
+  }
+}
+
+.fun-fact-popup {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--nebula-purple);
+  border: 3px solid var(--star-yellow);
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  max-width: 300px;
+  text-align: center;
+  z-index: 1001;
+  box-shadow: 
+    4px 4px 0 var(--deep-blue),
+    0 0 20px var(--star-yellow);
+}
+
+.fun-fact-popup p {
+  margin: 0;
+  color: var(--pixel-white);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* Details Page Specific */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.detail-card {
+  background: var(--ocean-blue);
+  border: 3px solid var(--sea-teal);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--deep-blue);
+}
+
+.detail-card h3 {
+  color: var(--coral-orange);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+/* For the Nerds Page Specific */
+.nerd-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.code-block {
+  background: var(--void-black);
+  border: 2px solid var(--alien-green);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.code-block pre {
+  color: var(--alien-green);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.fun-facts, .space-facts {
+  background: var(--nebula-purple);
+  border: 2px solid var(--coral-pink);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+/* About Page Specific */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.about-section {
+  background: var(--ocean-blue);
+  border-left: 4px solid var(--coral-orange);
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.about-section h3 {
+  color: var(--star-yellow);
+  margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+  
+  .page-title {
+    font-size: 2.5rem;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 0.5rem;
+  }
+  
+  .page-title {
+    font-size: 2rem;
+  }
+  
+  .page-header {
+    margin-bottom: 2rem;
+  }
+}
